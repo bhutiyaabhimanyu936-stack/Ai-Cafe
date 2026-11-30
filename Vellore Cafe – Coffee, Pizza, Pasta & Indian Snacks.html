@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vellore Cafe – Coffee, Pizza, Pasta & Indian Snacks</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Poppins:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#0b0706;--text:#f6ebdd;--muted:#ad9a88;--glass:rgba(255,255,255,.05);--line:rgba(255,255,255,.1);--a1:#ffb15c;--a2:#ea4f33;--btn:#1a0d07;--orb:.45;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="light"]{--bg:#fff7ee;--text:#2a1a10;--muted:#85705e;--glass:rgba(255,255,255,.7);--line:rgba(120,70,30,.15);--a1:#ff9f43;--a2:#e8552d;--btn:#fff;--orb:.35;color-scheme:light}
+:root:not([data-theme="light"]) body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(1100px 560px at 50% -10%,rgba(255,177,92,.13),transparent 60%),radial-gradient(700px 500px at 100% 100%,rgba(234,79,51,.08),transparent 60%)}
+.card,.box{box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.card:hover{border-color:rgba(255,177,92,.5)}
+.st{text-shadow:0 0 36px rgba(255,177,92,.3)}
+.logo{filter:drop-shadow(0 0 14px rgba(255,177,92,.35))}
+::selection{background:var(--a2);color:#fff}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px;height:auto}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Poppins,system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;margin:0}
+a{color:var(--a1)}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);opacity:var(--orb);z-index:-1;pointer-events:none}
+.o1{width:420px;height:420px;background:var(--a2);top:-120px;right:-100px}
+.o2{width:380px;height:380px;background:var(--a1);bottom:-100px;left:-120px}
+.wrap{max-width:1100px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);background:var(--glass);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:10px}
+.logo{font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:800;text-decoration:none;background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.links{display:flex;gap:18px;align-items:center}
+.links a{text-decoration:none;color:var(--text);font-size:.9rem}
+@media(max-width:640px){.links a{display:none}}
+button{font-family:inherit;cursor:pointer}
+.btn{background:linear-gradient(135deg,var(--a1),var(--a2));color:var(--btn);border:0;border-radius:999px;padding:11px 24px;font-weight:600;font-size:.95rem;box-shadow:0 8px 24px rgba(232,85,45,.35);transition:transform .2s}
+.btn:hover{transform:translateY(-2px) scale(1.03)}
+.ghost{background:transparent;color:var(--text);border:1.5px solid var(--line);box-shadow:none}
+.ib{background:var(--glass);border:1px solid var(--line);color:var(--text);border-radius:50%;width:38px;height:38px}
+.hero{padding:70px 0 40px;display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center}
+.pill{display:inline-block;font-size:.8rem;padding:5px 14px;border-radius:999px;background:var(--glass);border:1px solid var(--line);margin-bottom:18px;color:var(--a1)}
+.hero h1{font-size:clamp(2.4rem,6.5vw,4.4rem);line-height:1.05;font-weight:800}
+.hero h1 span{background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);max-width:480px;font-size:1.05rem}
+.stats{display:flex;gap:26px;margin-top:28px}
+.stats b{display:block;font-size:1.4rem;font-family:'Playfair Display',serif}
+.stats small{color:var(--muted)}
+.art{position:relative;height:340px}
+.disc{position:absolute;inset:20px;border-radius:50%;background:radial-gradient(circle at 30% 30%,var(--a1),var(--a2));display:grid;place-items:center;font-size:8.5rem;box-shadow:0 30px 80px rgba(232,85,45,.45);animation:fl 6s ease-in-out infinite}
+.fe{position:absolute;font-size:2.6rem;animation:fl 5s ease-in-out infinite}
+.fe:nth-child(2){top:0;left:6%;animation-delay:-1s}.fe:nth-child(3){bottom:6%;left:0;animation-delay:-2s}.fe:nth-child(4){top:8%;right:0;animation-delay:-3s}.fe:nth-child(5){bottom:0;right:10%;animation-delay:-4s}
+@keyframes fl{50%{transform:translateY(-14px) rotate(4deg)}}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:36px}.art{height:240px}.disc{font-size:5.5rem}}
+.mq{overflow:hidden;border-block:1px solid var(--line);padding:12px 0;margin:30px 0;background:var(--glass)}
+.mq div{display:flex;gap:44px;white-space:nowrap;width:max-content;animation:mq 30s linear infinite;color:var(--muted);font-size:.95rem}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:42px 0}
+.st{font-size:2.2rem;font-weight:800}
+.sub{color:var(--muted);margin:4px 0 24px}
+.tabs{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:none;position:sticky;top:62px;z-index:5}
+.tab{white-space:nowrap;background:var(--glass);backdrop-filter:blur(10px);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:9px 18px;font-size:.9rem;transition:.2s}
+.tab.on{background:linear-gradient(135deg,var(--a1),var(--a2));color:var(--btn);border-color:transparent;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.card{position:relative;background:var(--glass);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:8px;transition:transform .25s,box-shadow .25s;animation:up .5s both}
+.card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(232,85,45,.18)}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+.em{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;font-size:2.6rem;background:radial-gradient(circle at 30% 30%,rgba(255,159,67,.35),rgba(232,85,45,.12));transition:transform .3s}
+.card:hover .em{transform:rotate(12deg) scale(1.1)}
+.card h3{font-size:1.12rem}
+.card p{margin:0;color:var(--muted);font-size:.84rem;flex:1}
+.tag{position:absolute;top:16px;right:16px;font-size:.68rem;padding:3px 10px;border-radius:999px;background:linear-gradient(135deg,var(--a1),var(--a2));color:var(--btn);font-weight:600}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.price{font-weight:600;font-size:1.1rem;color:var(--a1)}
+.veg{display:inline-block;width:11px;height:11px;border:2px solid #2eb36a;border-radius:3px;position:relative;margin-right:7px}
+.veg:after{content:"";position:absolute;inset:2px;background:#2eb36a;border-radius:50%}
+.add{background:transparent;border:1.5px solid var(--a1);color:var(--a1);border-radius:999px;padding:6px 18px;font-weight:600;transition:.2s}
+.add:hover{background:var(--a1);color:var(--btn)}
+.qty{display:flex;align-items:center;gap:9px}
+.qty button{width:28px;height:28px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--a1),var(--a2));color:var(--btn);font-weight:700}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.box{background:var(--glass);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:24px;padding:24px}
+.box h3{margin-bottom:10px;font-size:1.25rem}
+.box ul{margin:0;padding-left:18px;color:var(--muted)}
+.box p{color:var(--muted);margin:0 0 12px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+td{padding:7px 0;border-bottom:1px dashed var(--line)}td:last-child{text-align:right;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:var(--muted);font-size:.88rem}
+#overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(3px);display:none;z-index:30}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(430px,100%);background:var(--bg);border-left:1px solid var(--line);z-index:31;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+#drawer.open{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.db{flex:1;overflow:auto;padding:14px 20px;font-size:.92rem}
+.item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.mode{display:flex;gap:8px;margin:16px 0 10px}
+.mode label{flex:1;text-align:center;border:1.5px solid var(--line);border-radius:14px;padding:9px 4px;font-size:.8rem;cursor:pointer;background:var(--glass)}
+.mode input{display:none}
+.mode label:has(input:checked){border-color:var(--a1);color:var(--a1);font-weight:600}
+input[type=text],input[type=tel],textarea,select{width:100%;padding:11px 14px;margin:4px 0;border-radius:14px;border:1px solid var(--line);background:var(--glass);color:var(--text);font:inherit;font-size:.9rem}
+select option{color:#222}
+.tot div{display:flex;justify-content:space-between;padding:3px 0}
+.tot .g{font-weight:600;font-size:1.15rem;border-top:1px solid var(--line);margin-top:6px;padding-top:8px}
+.df{padding:14px 20px;border-top:1px solid var(--line)}
+.note{font-size:.8rem;color:var(--muted);margin:6px 0 0}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:linear-gradient(135deg,var(--a1),var(--a2));color:var(--btn);padding:10px 20px;border-radius:999px;font-size:.9rem;font-weight:600;display:none;z-index:40}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:15;display:none}
+</style>
+</head>
+<body>
+<div class="orb o1"></div><div class="orb o2"></div>
+<header><div class="wrap"><nav>
+<a class="logo" href="#home">☕ Vellore Cafe</a>
+<div class="links"><a href="#menu">Menu</a><a href="#delivery">Delivery</a><a href="#visit">Visit</a>
+<button class="ib" id="theme" aria-label="Toggle theme">🌓</button>
+<button class="btn" id="cartBtn">🛒 <span id="cc">0</span></button></div>
+</nav></div></header>
+
+<main class="wrap">
+<div class="hero" id="home">
+<div><span class="pill">✦ Open daily · 7 AM – 11 PM · Bidholi, Dehradun</span>
+<h1>Where every cup &amp; slice feels <span>like home</span></h1>
+<p>Filter coffee, wood-fired style pizzas, creamy pastas and crispy Indian snacks. Dine in, take away, or get it delivered hot.</p>
+<p style="margin-top:22px"><button class="btn" onclick="location.hash='menu'">Order now</button> <button class="btn ghost" onclick="location.hash='visit'">Find us</button></p>
+<div class="stats"><div><b>38+</b><small>Menu items</small></div><div><b>30 min</b><small>Avg. delivery</small></div><div><b>4.8★</b><small>Loved by Bidholi</small></div></div></div>
+<div class="art"><div class="disc">🍕</div><span class="fe">☕</span><span class="fe">🍝</span><span class="fe">🥟</span><span class="fe">🍮</span></div>
+</div>
+</main>
+<div class="mq"><div id="mq"></div></div>
+<main class="wrap">
+<section id="menu">
+<h2 class="st">Our Menu</h2>
+<p class="sub">Prices in ₹ · <span class="veg"></span>100% vegetarian · Pizzas are 8&quot; regular</p>
+<div class="tabs" id="tabs"></div>
+<div class="grid" id="grid"></div>
+</section>
+
+<section id="delivery">
+<h2 class="st">Delivery &amp; Pickup</h2>
+<p class="sub">Three easy ways to enjoy Vellore Cafe</p>
+<div class="info">
+<div class="box"><h3>🛵 Home Delivery</h3><ul><li>Delivery fee ₹30, free above ₹299</li><li>Within 6 km of the cafe</li><li>Usually 25–40 minutes</li><li>Minimum order ₹100</li></ul></div>
+<div class="box"><h3>🛍️ Takeaway</h3><ul><li>No delivery fee</li><li>Ready in 10–15 minutes</li><li>Pay at counter or by UPI</li></ul></div>
+<div class="box"><h3>🪑 Dine-in</h3><ul><li>Order now, we serve at your table</li><li>Free Wi-Fi</li><li>Family seating and outdoor tables</li></ul></div>
+</div>
+<p class="note">Delivery areas: Bidholi, Kandoli, Premnagar, UPES campus area and nearby Dehradun.</p>
+</section>
+
+<section id="visit">
+<h2 class="st">Visit Us</h2>
+<p class="sub">Come hungry, leave happy</p>
+<div class="info">
+<div class="box"><h3>📍 Location</h3><p>Vellore Cafe<br>Maggi Point<br>Bidholi, Dehradun, Uttarakhand</p>
+<a class="btn" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Maggi+Point+Bidholi+Dehradun">Open in Google Maps</a></div>
+<div class="box"><h3>🕒 Hours</h3><table><tr><td>Mon – Fri</td><td>7:00 AM – 10:30 PM</td></tr><tr><td>Saturday</td><td>7:00 AM – 11:00 PM</td></tr><tr><td>Sunday</td><td>8:00 AM – 11:00 PM</td></tr></table></div>
+<div class="box"><h3>📞 Contact</h3><p>Phone: <a href="tel:+919876500000">+91 98765 00000</a><br>Email: hello@vellorecafe.in<br>Instagram: @vellorecafe</p></div>
+</div>
+</section>
+</main>
+<footer>© 2026 Vellore Cafe · Brewed with love in Bidholi, Dehradun</footer>
+<button class="btn fab" id="fab">🛒 View cart · <span id="fabT">₹0</span></button>
+<div id="overlay"></div>
+<aside id="drawer" aria-label="Your order"><div class="dh"><h3>Your Order</h3><button class="ib" id="closeB" aria-label="Close">✕</button></div><div class="db" id="db"></div><div class="df" id="df"></div></aside>
+<div id="toast"></div>
+
+<script>
+var MENU=[
+{c:"Pizzas",e:"🍕",items:[
+["Classic Margherita","Mozzarella, tomato sauce and fresh basil",249,"🍕","Classic"],
+["Farmhouse","Capsicum, onion, tomato and mushroom",329,"🍄"],
+["Paneer Tikka Pizza","Tandoori paneer, onion and mint drizzle",349,"🧀","Bestseller"],
+["Peppy Paneer","Paneer, capsicum and red paprika",359,"🌶️"],
+["Mexican Green Wave","Jalapeño, olives, corn and spicy salsa",339,"🌮"],
+["Cheese Burst Corn","Sweet corn with a molten cheese centre",319,"🌽","Cheesy"],
+["Veggie Supreme","Loaded with seven fresh toppings",369,"🥦"],
+["Garlic Bread with Cheese","Toasted, buttery and stringy",129,"🥖"]]},
+{c:"Pastas",e:"🍝",items:[
+["Penne Arrabbiata","Spicy tomato and garlic red sauce",199,"🍝","Spicy"],
+["White Sauce Alfredo","Creamy parmesan sauce with penne",229,"🥛","Bestseller"],
+["Pink Sauce Pasta","Tomato and cream blend with veggies",219,"🌸"],
+["Pesto Fusilli","Basil pesto, cashew and olives",249,"🌿"],
+["Baked Mac & Cheese","Oven baked with a golden crust",209,"🧀"],
+["Desi Masala Pasta","Indian spices with onion, tomato and coriander",189,"🇮🇳","Fusion"],
+["Spaghetti Aglio e Olio","Garlic, chilli flakes and olive oil",219,"🍜"],
+["Lasagna Veg","Layered with béchamel and ricotta",279,"🥘"]]},
+{c:"Indian Snacks",e:"🥟",items:[
+["Samosa (2 pcs)","Crispy pastry with spiced potato",40,"🥟","Bestseller"],
+["Medu Vada (2 pcs)","Crunchy lentil doughnuts with chutney",45,"🍩"],
+["Onion Pakoda","Crisp gram flour onion fritters",60,"🧅"],
+["Mirchi Bajji (3 pcs)","Chilli fritters, a Tamil tea-time favourite",50,"🌶️"],
+["Bread Pakoda","Stuffed bread fritters, golden fried",35,"🍞"],
+["Vada Pav","Mumbai-style spiced potato burger",40,"🍔"],
+["Kachori (2 pcs)","Flaky pastry with moong dal filling",45,"🥠"],
+["Murukku Plate","Crunchy rice flour spirals",50,"🌀"]]},
+{c:"Tiffin & Meals",e:"🥞",items:[
+["Idli Sambar (3 pcs)","Soft idlis, sambar and coconut chutney",50,"⚪"],
+["Masala Dosa","Crisp dosa with potato masala",80,"🥞","Popular"],
+["Ghee Pongal","Rice and moong dal with pepper and ghee",70,"🍚"],
+["Pav Bhaji","Buttery mashed veggie curry with pav",110,"🍛"],
+["Veg Fried Rice","Wok tossed with fresh veggies",120,"🍚"],
+["Paneer Sandwich","Grilled with mint chutney",90,"🥪"]]},
+{c:"Coffee & Tea",e:"☕",items:[
+["Filter Coffee","Classic South Indian decoction coffee",40,"☕","Signature"],
+["Masala Chai","Ginger, cardamom and strong tea",30,"🍵"],
+["Cold Coffee","Chilled blended coffee with ice cream",90,"🥤"],
+["Badam Milk","Warm milk with almonds and saffron",60,"🥛"],
+["Ginger Lemon Tea","Soothing and refreshing",35,"🍋"],
+["Rose Milk","Chilled milk with rose syrup",50,"🌹"]]},
+{c:"Sweets & Bakes",e:"🍮",items:[
+["Gulab Jamun (2 pcs)","Warm milk dumplings in sugar syrup",50,"🟤"],
+["Rava Kesari","South Indian semolina sweet with ghee",45,"🍮"],
+["Jalebi (100 g)","Crispy, syrupy and fresh",60,"🥨"],
+["Veg Puff","Flaky puff with spiced vegetables",35,"🥐"],
+["Chocolate Brownie","Fudgy with walnuts",90,"🍫","Bestseller"],
+["Mysore Pak","Melt-in-mouth ghee sweet",55,"🟨"]]}
+];
+var cart={},cat=0,mode="delivery",$=function(i){return document.getElementById(i)};
+function rs(n){return "₹"+n}
+function key(c,i){return c+"-"+i}
+function tabs(){$("tabs").innerHTML=MENU.map(function(m,i){return '<button class="tab'+(i==cat?' on':'')+'" data-t="'+i+'">'+m.e+' '+m.c+'</button>'}).join("")}
+function grid(){$("grid").innerHTML=MENU[cat].items.map(function(it,i){var k=key(cat,i),q=cart[k]?cart[k].q:0;
+return '<div class="card" style="animation-delay:'+(i*.04)+'s">'+(it[4]?'<span class="tag">'+it[4]+'</span>':'')+'<div class="em">'+it[3]+'</div><h3><span class="veg"></span>'+it[0]+'</h3><p>'+it[1]+'</p><div class="row"><span class="price">'+rs(it[2])+'</span>'+
+(q?'<span class="qty"><button data-d="-1" data-k="'+k+'">−</button><b>'+q+'</b><button data-d="1" data-k="'+k+'">+</button></span>':'<button class="add" data-add="'+k+'">Add</button>')+'</div></div>'}).join("")}
+function find(k){var p=k.split("-");return MENU[p[0]].items[p[1]]}
+function change(k,d){var it=find(k);if(!cart[k])cart[k]={n:it[0],p:it[2],q:0};cart[k].q+=d;if(cart[k].q<=0)delete cart[k];update()}
+function sub(){var s=0;for(var k in cart)s+=cart[k].p*cart[k].q;return s}
+function count(){var c=0;for(var k in cart)c+=cart[k].q;return c}
+function fee(s){return mode=="delivery"&&s>0&&s<300?30:0}
+function isOpen(){return $("drawer").classList.contains("open")}
+function update(){grid();$("cc").textContent=count();$("fabT").textContent=rs(sub());$("fab").style.display=count()&&!isOpen()?"block":"none";if(isOpen())drawer()}
+function drawer(){var s=sub(),f=fee(s),keys=Object.keys(cart);
+if(!keys.length){$("db").innerHTML='<p style="color:var(--muted)">Your cart is empty. Add something tasty from the menu ☕</p>';$("df").innerHTML="";return}
+var h=keys.map(function(k){var c=cart[k];return '<div class="item"><span>'+c.n+'<br><small style="color:var(--muted)">'+rs(c.p)+' each</small></span><span class="qty"><button data-d="-1" data-k="'+k+'">−</button><b>'+c.q+'</b><button data-d="1" data-k="'+k+'">+</button></span><b>'+rs(c.p*c.q)+'</b></div>'}).join("");
+h+='<div class="mode"><label><input type="radio" name="m" value="delivery"'+(mode=="delivery"?' checked':'')+'>🛵 Delivery</label><label><input type="radio" name="m" value="takeaway"'+(mode=="takeaway"?' checked':'')+'>🛍️ Takeaway</label><label><input type="radio" name="m" value="dinein"'+(mode=="dinein"?' checked':'')+'>🪑 Dine-in</label></div>';
+h+='<input type="text" id="nm" placeholder="Your name" value="'+(window._n||"")+'"><input type="tel" id="ph" placeholder="Mobile number (10 digits)" value="'+(window._p||"")+'">';
+if(mode=="delivery")h+='<textarea id="ad" rows="2" placeholder="Delivery address in Bidholi / Dehradun">'+(window._a||"")+'</textarea>';
+if(mode=="dinein")h+='<input type="text" id="tb" placeholder="Table number" value="'+(window._t||"")+'">';
+h+='<select id="py"><option>Cash on delivery / counter</option><option>UPI on delivery / counter</option><option>Card on delivery / counter</option></select>';
+$("db").innerHTML=h;
+var msg=mode=="delivery"?(s<100?'Minimum order for delivery is ₹100':(f?'Add '+rs(300-s)+' more for free delivery':'🎉 You get free delivery')):'';
+$("df").innerHTML='<div class="tot"><div><span>Subtotal</span><span>'+rs(s)+'</span></div><div><span>Delivery fee</span><span>'+(f?rs(f):'Free')+'</span></div><div class="g"><span>Total</span><span>'+rs(s+f)+'</span></div></div><p class="note">'+msg+'</p><button class="btn" style="width:100%;margin-top:10px" id="place">Place order</button>'}
+function save(){var m={nm:"_n",ph:"_p",ad:"_a",tb:"_t"};for(var i in m){var e=$(i);if(e)window[m[i]]=e.value}}
+function openD(){$("overlay").style.display="block";$("drawer").classList.add("open");$("fab").style.display="none";drawer()}
+function closeD(){$("overlay").style.display="none";$("drawer").classList.remove("open");update()}
+function toast(t){var e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(window._tt);window._tt=setTimeout(function(){e.style.display="none"},1800)}
+function place(){save();var s=sub(),f=fee(s),n=(window._n||"").trim(),p=(window._p||"").trim(),a=(window._a||"").trim();
+if(!n)return toast("Please enter your name");
+if(!/^[6-9]\d{9}$/.test(p))return toast("Enter a valid 10-digit mobile number");
+if(mode=="delivery"){if(s<100)return toast("Minimum delivery order is ₹100");if(a.length<8)return toast("Please enter your full address")}
+var id="VC"+Math.floor(1000+Math.random()*9000),eta=mode=="delivery"?"25–40 minutes":"10–15 minutes";
+$("db").innerHTML='<div style="text-align:center;padding:30px 0"><div style="font-size:3.5rem">✅</div><h3>Order placed!</h3><p>Thank you, '+n.replace(/[<>&]/g,"")+'.<br>Order ID: <b>'+id+'</b></p><p style="color:var(--muted)">Total '+rs(s+f)+' · Ready in '+eta+'</p><p class="note">We will call '+p+' to confirm.</p></div>';
+$("df").innerHTML='<button class="btn" style="width:100%" id="done">Back to menu</button>';cart={};$("cc").textContent=0}
+document.addEventListener("click",function(e){var t=e.target;
+if(t.dataset.t!==undefined){cat=+t.dataset.t;tabs();grid()}
+else if(t.dataset.add){change(t.dataset.add,1);toast("Added to cart")}
+else if(t.dataset.d){save();change(t.dataset.k,+t.dataset.d)}
+else if(t.id=="place")place();
+else if(t.id=="done")closeD();
+else if(t.id=="theme"){var r=document.documentElement;r.dataset.theme=r.dataset.theme=="light"?"dark":"light"}
+else if(t.closest("#cartBtn")||t.closest("#fab"))openD();
+else if(t.id=="closeB"||t.id=="overlay")closeD()});
+document.addEventListener("change",function(e){if(e.target.name=="m"){save();mode=e.target.value;drawer()}});
+var names=[];MENU.forEach(function(m){m.items.slice(0,4).forEach(function(i){names.push(i[3]+" "+i[0])})});
+$("mq").innerHTML=names.concat(names).map(function(n){return"<span>"+n+"</span>"}).join("");
+tabs();update();
+</script>
+</body>
+</html>
